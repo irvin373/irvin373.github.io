@@ -1,316 +1,56 @@
 ---
 const projects = [
   {
-    title:   'MediPlant AI',
-    subtitle: 'Deep Learning · Thesis Project',
-    desc:    'Engineered a convolutional neural network for automatic classification of medicinal plant images. Trained on a custom dataset achieving 90% accuracy using artificial neural networks.',
-    tags:    ['Python', 'TensorFlow', 'CNN', 'OpenCV', 'Scikit-learn'],
-    icon:    'brain-circuit',
-    accent:  'var(--accent-green)',
-    stat:    { value: '90%', label: 'Accuracy' },
-    type:    'AI / ML Research',
-    year:    '2024',
-    link: 'https://github.com/irvin373/PlantTuquypac',
+    title: "MediPlant AI",
+    description: "For my thesis, I trained a neural network to identify medicinal plants from photos. It reached 90% accuracy on a custom dataset.",
+    stack: "Python / TensorFlow / OpenCV",
+    link: "https://github.com/irvin373/PlantTuquypac",
+    art: "plant",
   },
   {
-    title:   'Pokemon Playeable Gemma 4',
-    subtitle: "AI · Gemma 4 · JS",
-    desc: "Playable pokemon game with RL and RNN using AI .",
-    tags: ["ReactJS", "Gemma 4", "RNN", "RL"],
-    icon: "gamepad",
-    accent: "var(--accent-cyan)",
-    stat: { value: "AI", label: "Ollama" },
-    type: "Web + AI",
-    year: "2026",
-    link: 'https://github.com/irvin373/pokemonGBAGemmaPlay',
+    title: "Gemma 4 game",
+    description: "I built a playable game to explore how reinforcement learning and recurrent neural networks can work with Gemma 4.",
+    stack: "React / Gemma 4 / Ollama",
+    link: "https://github.com/irvin373/pokemonGBAGemmaPlay",
+    art: "game",
   },
 ];
 ---
-
-<section id="projects" class="section-wrapper proj-section">
+<section id="projects" class="section-wrapper">
   <div class="section-inner">
-    <p class="section-label">What I've built</p>
-    <h2 class="section-title">Open Source <em>Projects</em></h2>
-
-    <div class="projects-grid">
-      {projects.map(p => (
-        <div class="project-card glass-card">
-          <!-- Top accent bar -->
-          <div class="card-accent-bar" style={`background:${p.accent};`}></div>
-
-          <div class="card-body">
-            <!-- Icon + type -->
-            <div class="card-top-row">
-              <div class="project-icon-wrap" style={`border-color:${p.accent}33;background:${p.accent}11;`}>
-                <i data-lucide={p.icon} style={`width:22px;height:22px;color:${p.accent};`}></i>
-              </div>
-              <div class="project-meta">
-                <span class="project-type">{p.type}</span>
-                <span class="project-year">{p.year}</span>
-              </div>
+    <p class="eyebrow">✦ Open source experiments</p>
+    <h2>Irvin’s Lab</h2>
+    <fieldset class="switcher">
+      <legend>Choose a project</legend>
+      {projects.map((project,i) => (
+        <>
+          <label><input type="radio" name="project" checked={i === 0} />{project.title}</label>
+          <article class="choice experiment" data-art={project.art}>
+            <div>
+<svg viewBox="0 0 240 220" role="img" aria-label="Pixel art project illustration">
+<defs><pattern id={project.art} width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r="1" fill="#ac73af"/></pattern></defs>
+<rect width="240" height="220" fill={`url(#${project.art})`}/>
+<g class="plant-art"><path fill="#74edbc" d="M113 165V92H88V81H66V70H54V37H43V25H87V36H109V47H120V69H131V103H142V92H164V81H208V103H197V125H175V136H131V165Z"/>
+<path stroke="#257d77" stroke-width="8" fill="none" d="M76 49L119 92M124 132L179 101"/>
+<path fill="var(--pink)" d="M69 154H174V170H163V196H152V207H91V196H80V170H69Z"/><path stroke="#291437" stroke-width="7" d="M105 173V184M139 173V184"/></g>
+<g id="padir" style="display:none"><path fill="var(--pink)" d="M44 58H196V73H210V165H178V147H62V165H30V73H44Z"/><path stroke="#301936" stroke-width="13" d="M55 104H105M80 79V129"/><circle cx="159" cy="113" r="10" fill="#74edbc"/><circle cx="185" cy="92" r="10" fill="#74edbc"/></g>
+<path stroke="#fff2b1" stroke-width="5" d="M176 24V48M164 36H188M40 119V137M31 128H49"/></svg>
             </div>
-
-            <!-- Title + stat -->
-            <div class="project-title-row">
-              <div>
-                <a class="card-top-row" href={p.link} target="_blank" rel="noopener noreferrer">
-                  <h3 class="project-title">{p.title}</h3>
-                  <i data-lucide="arrow-right" class="cert-link-icon" />
-                </a>
-                <p class="project-subtitle">{p.subtitle}</p>
-              </div>
-              <div class="project-stat" style={`border-color:${p.accent}33;`}>
-                <span class="stat-value" style={`color:${p.accent};`}>{p.stat.value}</span>
-                <span class="stat-label">{p.stat.label}</span>
-              </div>
+            <div>
+              <h3>{project.title}</h3>
+              <p>{project.description}</p>
+              <p class="eyebrow">{project.stack}</p>
+              <a href={project.link} target="_blank" rel="noopener">View source on GitHub ↗</a>
             </div>
-
-            <p class="project-desc">{p.desc}</p>
-
-            <div class="tags-row">
-              {p.tags.map(t => (
-                <span class="tag">{t}</span>
-              ))}
-            </div>
-          </div>
-        </div>
+          </article>
+        </>
       ))}
-    </div>
-
-    <!-- Education card -->
-    <div class="edu-card glass-card">
-      <div class="edu-inner">
-        <div class="edu-icon">
-          <i data-lucide="graduation-cap" style="width:28px;height:28px;color:var(--accent);"></i>
-        </div>
-        <div class="edu-body">
-          <p class="section-label" style="margin-bottom:4px;">Education</p>
-          <h3 class="edu-title">Informatics Engineer</h3>
-          <p class="edu-school">Universidad Mayor de San Simón · Cochabamba, Bolivia</p>
-          <p class="edu-period">Graduated April 2024</p>
-          <p class="edu-thesis">
-            <strong>Thesis:</strong> Engineered a deep learning model for automatic classification of medicinal plant images,
-            achieving 90% accuracy using artificial neural networks.
-          </p>
-        </div>
-      </div>
-    </div>
+    </fieldset>
   </div>
 </section>
-
-<style>
-  .proj-section {
-    border-top: 1px solid var(--border);
-  }
-
-  /* ── Grid ── */
-  .projects-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
-    margin-bottom: 32px;
-  }
-
-  /* ── Card ── */
-  .project-card {
-    position: relative;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    padding: 0;
-  }
-
-  .card-accent-bar {
-    height: 3px;
-    width: 100%;
-  }
-
-  .card-body {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    padding: 24px;
-    flex: 1;
-  }
-
-  /* Top row: icon + meta */
-  .card-top-row {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-  }
-
-  .project-icon-wrap {
-    width: 44px;
-    height: 44px;
-    border-radius: 10px;
-    border: 1px solid;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-  }
-
-  .project-meta {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 2px;
-  }
-
-  .project-type {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 10px;
-    color: var(--text-muted);
-    letter-spacing: 0.5px;
-  }
-
-  .project-year {
-    font-size: 11px;
-    color: var(--text-muted);
-  }
-
-  /* Title + stat */
-  .project-title-row {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 12px;
-  }
-
-  .project-title {
-    font-size: 19px;
-    font-weight: 700;
-    color: var(--text-light);
-    line-height: 1.2;
-    margin-bottom: 4px;
-  }
-
-  .project-subtitle {
-    font-size: 12px;
-    color: var(--text-muted);
-    font-family: 'JetBrains Mono', monospace;
-  }
-
-  .project-stat {
-    border: 1px solid;
-    border-radius: 8px;
-    padding: 8px 12px;
-    text-align: center;
-    flex-shrink: 0;
-    min-width: 56px;
-  }
-
-  .stat-value {
-    display: block;
-    font-size: 18px;
-    font-weight: 800;
-    line-height: 1;
-    font-family: 'JetBrains Mono', monospace;
-  }
-
-  .stat-label {
-    display: block;
-    font-size: 10px;
-    color: var(--text-muted);
-    margin-top: 2px;
-  }
-
-  /* Desc */
-  .project-desc {
-    font-size: 13.5px;
-    color: var(--text-muted);
-    line-height: 1.7;
-    flex: 1;
-  }
-
-  /* Tags */
-  .tags-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 7px;
-    margin-top: auto;
-  }
-
-  .tag {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    padding: 3px 9px;
-    background: rgba(232, 4, 175, 0.07);
-    border: 1px solid rgba(232, 4, 175, 0.2);
-    border-radius: 4px;
-    color: var(--accent);
-  }
-
-  /* ── Education card ── */
-  .edu-card {
-    margin-top: 24px;
-    padding: 28px 32px;
-  }
-
-  .edu-inner {
-    display: flex;
-    align-items: flex-start;
-    gap: 24px;
-  }
-
-  .edu-icon {
-    width: 56px;
-    height: 56px;
-    background: rgba(232, 4, 175, 0.1);
-    border: 1px solid rgba(232, 4, 175, 0.2);
-    border-radius: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-  }
-
-  .edu-title {
-    font-size: 18px;
-    font-weight: 700;
-    color: var(--text-light);
-    margin-bottom: 4px;
-  }
-
-  .edu-school {
-    font-size: 14px;
-    color: var(--accent-green);
-    margin-bottom: 4px;
-  }
-
-  .edu-period {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 12px;
-    color: var(--text-muted);
-    margin-bottom: 12px;
-  }
-
-  .edu-thesis {
-    font-size: 13.5px;
-    color: var(--text-muted);
-    line-height: 1.65;
-  }
-
-  .edu-thesis strong {
-    color: var(--text);
-  }
-
-  /* ── Responsive ── */
-  @media (max-width: 1024px) {
-    .projects-grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  }
-
-  @media (max-width: 640px) {
-    .projects-grid {
-      grid-template-columns: 1fr;
-    }
-
-    .edu-inner {
-      flex-direction: column;
-      gap: 16px;
-    }
-  }
+<style is:global>
+  #projects { background: linear-gradient(145deg, #21152b, #15111f); }
+  .experiment { grid-template-columns: 2fr 3fr; padding-top: 28px; }
+  .experiment svg { display: block; width: min(100%, 320px); margin: auto; }
+  [data-art="plant"] .game-art, [data-art="game"] .plant-art { display: none; }
 </style>

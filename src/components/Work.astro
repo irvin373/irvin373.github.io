@@ -1,0 +1,66 @@
+---
+const stages = [
+  { label: "Assign", text: "Store teams manage deliveries and assign tasks from a React dashboard." },
+  { label: "Pick", text: "Pickers use the mobile app to collect the products for each order." },
+  { label: "Deliver", text: "Drivers navigate with integrated maps and open calls or messages from the delivery flow." },
+];
+---
+<section id="work" class="section-wrapper">
+  <div class="section-inner work-grid">
+    <div>
+      <p class="eyebrow">Selected work / Zubale</p>
+      <h2>From shelf to doorstep<span>.</span></h2>
+      <p>I built web tools for assigning orders and mobile flows for picking products and navigating to customers.</p>
+      <dl class="impact">
+        <div><dt>Stores</dt><dd>115</dd></div>
+        <div><dt>Drivers</dt><dd>300+</dd></div>
+        <div><dt>Countries</dt><dd>7</dd></div>
+      </dl>
+      <fieldset class="switcher">
+        <legend>Delivery flow</legend>
+        {stages.map(({label,text},i) => (
+          <>
+            <label><input type="radio" name="stage" checked={i === 0} />{label}</label>
+            <p class="choice">{text}</p>
+          </>
+        ))}
+      </fieldset>
+    </div>
+    <figure>
+<svg viewBox="0 0 290 330" role="img" aria-label="Conceptual delivery app showing a route from a store to a customer">
+<circle cx="145" cy="165" r="144" fill="var(--route)"/>
+<g transform="rotate(9 145 165)">
+<rect x="56" y="6" width="178" height="318" rx="30" fill="#0a1942"/>
+<rect x="62" y="12" width="166" height="306" rx="25" fill="#fafcff"/>
+<path fill="#e1e7f5" d="M62 70H228V239H62Z"/>
+<path stroke="#fff" stroke-width="8" fill="none" d="M63 124L227 94M86 70L112 239M160 70L193 239M62 203L228 166M65 157L225 130M144 239L122 70"/>
+<path fill="none" stroke="var(--route)" stroke-width="6" d="M100 192L139 184L131 146L174 139L167 105"/>
+<g fill="#102962" stroke="white" stroke-width="3"><circle cx="100" cy="192" r="8"/><circle cx="167" cy="105" r="8"/></g>
+<rect x="119" y="18" width="52" height="12" rx="6" fill="#0a1942"/>
+<g fill="#102962" font-family="Arial" font-size="13" font-weight="bold"><text x="78" y="55">Delivery route</text><text x="78" y="263">Order picked up</text><text x="78" y="285" font-weight="normal">Next: drop-off</text></g>
+<rect x="109" y="305" width="72" height="4" rx="2" fill="#0a1942"/></g></svg>
+      <figcaption>Delivery flow / Concept illustration</figcaption>
+    </figure>
+  </div>
+</section>
+<style is:global>
+  #work {
+    --route: var(--pink);
+    background: radial-gradient(ellipse at 85% 50%, #441a3c, transparent 55%), var(--bg);
+  }
+  .work-grid, .experiment, .profile-grid {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: clamp(24px, 6vw, 80px);
+    align-items: center;
+  }
+  #work figure { width: min(100%, 380px); justify-self: center; text-align: center; }
+  #work figcaption { font: 12px monospace; color: var(--text-muted); }
+  .impact { display: flex; justify-content: space-between; margin: 32px 0; }
+  .impact div { display: flex; flex-direction: column-reverse; }
+  .impact dd { font-size: clamp(28px, 5vw, 56px); font-weight: 700; color: var(--mint); }
+  @media(max-width: 760px) {
+    .portfolio :is(.work-grid, .experiment, .profile-grid) { grid-template-columns: 1fr; }
+    #work figure { width: min(70%, 250px); }
+  }
+</style>
